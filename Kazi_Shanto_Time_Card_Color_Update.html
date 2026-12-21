@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d61"><title>Kazi Shanto • Monthly Time Card</title>
+<style>
+:root{--navy:#092d70;--gold:#d9a51e;--line:#173d7b;--paper:#fff;--bg:#edf2f9;--ink:#102b59}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
+header{max-width:980px;margin:12px auto 0;background:white;border:3px solid var(--line);padding:12px;display:grid;grid-template-columns:190px 1fr;align-items:center;gap:12px}
+.logo{border-right:4px solid var(--navy);padding:6px 14px 6px 4px;text-align:center;color:var(--navy);font-family:Arial,sans-serif;font-weight:900;font-size:40px;font-style:italic;position:relative}
+.logo:before{content:"★";position:absolute;right:12px;top:-13px;color:var(--gold);font-size:32px}
+.brand{text-align:center}.brand h1{font-size:clamp(20px,4vw,34px);margin:0}.brand h2{font-size:clamp(17px,3vw,27px);margin:2px 0}.brand p{font-size:16px;font-weight:bold;font-style:italic;margin:6px 0 0}
+main{max-width:980px;margin:0 auto 25px;background:white;border:3px solid var(--line);border-top:0;padding:14px}
+.supervisors{display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin:0 2px 10px auto;padding:7px 11px;border:1.5px solid var(--line);border-radius:7px;width:max-content;max-width:100%;font-size:14px;line-height:1.45;color:var(--navy)}
+.supervisors span{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#667b9d;font-family:Arial,sans-serif}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;border-top:3px solid var(--line);padding:12px 8px 14px}
+.profile label{font-size:16px;font-weight:bold;display:grid;grid-template-columns:minmax(120px,auto) 1fr;align-items:center;gap:8px}
+.profile input{min-width:0;border:0;border-bottom:2px solid #7890b6;padding:5px 3px;font: bold 16px Georgia;color:var(--ink);outline:none;background:#fff}
+.monthbar{display:flex;justify-content:center;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:10px 12px;margin:0 -2px 12px;text-align:center}
+.monthbar strong{font-size:clamp(22px,5vw,38px);letter-spacing:1px}.chev{color:var(--gold);font-size:32px}
+.monthpick{display:flex;justify-content:center;align-items:center;gap:9px;margin:10px 0 14px;font:600 14px Arial}
+.monthpick input{padding:8px;border:1px solid #aab9d1;border-radius:7px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 4px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+th{background:var(--navy);color:white;padding:9px 4px;font-size:clamp(13px,2vw,19px)}
+td{border:2px solid var(--line);height:36px;padding:2px 4px;text-align:center}
+td.date{font-weight:bold;font-size:17px;width:18%}td.friday{background:#fff4d5} .dayname{display:block;font: bold 10px Arial,sans-serif;color:#d62828;margin-top:2px}
+td input{width:100%;border:0;outline:0;text-align:center;font:15px Arial;color:var(--ink);padding:5px 1px;background:transparent}
+td input:focus{background:#edf4ff}
+td input.hours{font-weight:bold!important;color:#1769d2!important}td input.hours.status{color:#d62828!important}td input.hours::placeholder{font-size:10px;color:#8a98ad;opacity:1}
+td input.overtime{color:#16803c!important;font-weight:bold}td input.overtime:not(:placeholder-shown){color:#16803c!important}td input.sig{text-align:left}
+\n.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 4px;font: bold 15px Arial,sans-serif}.sumcard{border-radius:11px;padding:12px 10px;text-align:center;color:#fff;box-shadow:0 2px 5px #0002}.sumcard span{display:block;font-size:13px;margin-bottom:5px}.sumcard strong{font-size:clamp(17px,3vw,24px)}.sumcard.duty{background:linear-gradient(135deg,#092d70,#1769d2)}.sumcard.overtime{background:linear-gradient(135deg,#08752e,#21a34a)}.sumcard.absent{background:linear-gradient(135deg,#b51e27,#e53935)}\n.bottom{display:flex;justify-content:space-between;gap:18px;border-top:3px solid var(--line);margin-top:14px;padding:18px 8px 8px;font-size:17px;font-weight:bold}
+.bottom label{display:flex;align-items:center;gap:7px;flex:1}.bottom input{min-width:0;flex:1;border:0;border-bottom:2px solid #7890b6;padding:5px;font:16px Georgia}
+.actions{max-width:980px;margin:12px auto;display:flex;gap:8px;flex-wrap:wrap;padding:0 12px;font-family:Arial,sans-serif}
+button{border:0;border-radius:10px;padding:12px 15px;background:var(--navy);color:white;font-weight:bold;font-size:14px}
+button.alt{background:#e4ebf7;color:var(--navy)}.hint{max-width:980px;margin:0 auto 20px;padding:0 14px;color:#53647f;font:12px/1.5 Arial,sans-serif}
+@media(max-width:600px){header{grid-template-columns:105px 1fr;margin:0;border-width:2px;padding:8px;gap:7px}.logo{font-size:27px;padding-right:7px}.logo:before{font-size:22px;right:4px;top:-8px}.brand p{font-size:11px}main{padding:8px;border-width:2px}.profile{grid-template-columns:1fr;gap:5px}.profile label{font-size:14px;grid-template-columns:130px 1fr}.summary{gap:5px;margin-top:10px}.sumcard{padding:9px 4px}.sumcard span{font-size:11px}.sumcard strong{font-size:16px}.profile input{font-size:14px}.grid{gap:0 2px}th{padding:7px 2px;font-size:12px}td{height:34px;border-width:1px;padding:1px}td.date{font-size:14px}td input{font-size:11px}td.date{font-size:13px}.totals{font-size:13px;gap:12px;padding:10px 2px}.bottom{font-size:13px;padding:14px 2px}.bottom input{font-size:13px}.monthbar{margin:0 -1px 10px}.chev{font-size:22px}}
+@media print{
+  @page{size:A4 portrait;margin:7mm}
+  html,body{width:100%;height:auto;background:#fff!important}
+  body{margin:0!important;font-size:10px}
+  header,main{width:100%;max-width:none;margin:0 auto}
+  header{padding:5px 9px;grid-template-columns:145px 1fr;gap:8px;border-width:2px}
+  .logo{font-size:30px;padding:3px 10px 3px 2px}
+  .logo:before{font-size:24px;right:8px;top:-10px}
+  .brand h1{font-size:23px}.brand h2{font-size:18px}.brand p{font-size:11px;margin-top:3px}
+  main{padding:7px;border:0}
+  .supervisors{font-size:10px;line-height:1.2;padding:4px 7px;margin-bottom:5px}
+  .supervisors span{font-size:8px}
+  .profile{gap:3px 12px;padding:6px 5px 7px;border-top-width:2px}
+  .profile label{font-size:11px;grid-template-columns:105px 1fr;gap:5px}
+  .profile input{font-size:11px;padding:2px}
+  .monthbar{padding:4px 8px;margin:0 0 5px}
+  .monthbar strong{font-size:22px}.chev{font-size:19px}
+  .monthpick{margin:4px 0 6px;font-size:10px}
+  .monthpick input{display:none!important}
+  .grid{gap:0 3px}
+  table{font-size:10px}
+  th{padding:4px 2px;font-size:11px}
+  td{height:23px;padding:1px;border-width:1px}
+  td.date{font-size:11px}
+  .dayname{font-size:7px;margin-top:0}
+  td input{font-size:9px;padding:1px}
+  td input.hours::placeholder{font-size:7px}
+  .summary{gap:5px;margin-top:8px}.sumcard{padding:7px 3px}.sumcard span{font-size:9px}.sumcard strong{font-size:13px}.bottom{margin-top:6px;padding:8px 4px 2px;font-size:11px;gap:10px;border-top-width:2px}
+  .bottom input{font-size:10px;padding:2px}
+  .actions,.hint,.authpanel{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head>
+<body>
+<header>
+ <div class="logo">NEW</div>
+ <div class="brand"><h1 id="brandProject">Prime Business Resort</h1><h2 id="brandCity">Riyadh</h2><p id="brandTag">— Build a Better Tomorrow —</p></div>
+</header>
+<main>
+ <div class="supervisors" aria-label="Supervisors">
+  <div><span>Under Supervision</span></div>
+  <div><strong>Kazi Saiful</strong></div>
+  <div><strong>Mustofa</strong></div>
+ </div>
+ <section class="profile">
+  <label>Project Name <input id="project" value="Prime Business Resort Riyadh"></label>
+  <label>Name of Employee <input id="employee" value="Kazi Shanto"></label>
+  <label>Iqama Number <input id="iqama" placeholder="Enter Iqama number" inputmode="numeric"></label>
+  <label>Work Type <input id="workType" placeholder="Enter type of work"></label>
+  <label>Month / Year <input id="monthText" placeholder="Auto from month selection" readonly></label>
+ </section>
+ <div class="monthbar"><span class="chev">❯❯</span><strong>MONTHLY TIME CARD</strong><span class="chev">❮❮</span></div>
+ <div class="monthpick"><label for="month">Select Month:</label><input id="month" type="month"></div>
+ <div class="grid">
+  <table><thead><tr><th>DATE</th><th>HRS</th><th>OT+</th><th>SIGNATURE</th></tr></thead><tbody id="left"></tbody></table>
+  <table><thead><tr><th>DATE</th><th>HRS</th><th>OT+</th><th>SIGNATURE</th></tr></thead><tbody id="right"></tbody></table>
+ </div>
+ <section class="summary" aria-label="Monthly totals">
+  <div class="sumcard duty"><span>Total Duty</span><strong id="totalDuty">0 Hrs</strong></div>
+  <div class="sumcard overtime"><span>Total OT+</span><strong id="totalOT">0 Hrs</strong></div>
+  <div class="sumcard absent"><span>Absent Days</span><strong id="absentDays">0 Days</strong></div>
+ </section>
+ <div class="bottom"><label>Prepared by: <input id="prepared" aria-label="Prepared by"></label><label>Approval: <input id="approval" aria-label="Approval"></label></div>
+</main>
+<section class="authpanel" style="max-width:980px;margin:12px auto;background:#fff;border:2px solid #173d7b;border-radius:12px;padding:14px;font:14px Arial,sans-serif">
+ <h3 style="margin:0 0 8px;color:#092d70">Firebase Cloud Sync / অনলাইনে সংরক্ষণ</h3>
+ <p style="margin:0 0 10px;color:#53647f">ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট খুলে Sign in করলে Time Card অনলাইনে সেভ হবে।</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <input id="cloudEmail" type="email" placeholder="Email" autocomplete="username" style="flex:1;min-width:180px;padding:10px;border:1px solid #aab9d1;border-radius:8px">
+  <input id="cloudPassword" type="password" placeholder="Password (কমপক্ষে ৬ অক্ষর)" autocomplete="current-password" style="flex:1;min-width:180px;padding:10px;border:1px solid #aab9d1;border-radius:8px">
+ </div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px">
+  <button id="createAccount" type="button">নতুন অ্যাকাউন্ট খুলুন</button>
+  <button id="signIn" type="button" class="alt">লগইন করুন</button>
+  <button id="forgotPassword" type="button" class="alt">পাসওয়ার্ড ভুলে গেছেন?</button>
+  <button id="signOut" type="button" class="alt" hidden>লগআউট</button>
+ </div>
+ <p id="cloudUser" style="margin:9px 0 3px;color:#53647f">Not signed in</p>
+ <p id="cloudMessage" role="status" style="margin:3px 0;color:#087845"></p>
+</section>
+
+<div class="actions">
+ <button id="save">Save This Month</button><button class="alt" id="print">Print / Save PDF</button><button class="alt" id="backup">Backup</button><button class="alt" id="restoreBtn">Restore Backup</button><input id="restore" type="file" accept=".json,application/json" hidden>
+</div>
+<p class="hint">প্রজেক্টের নাম, কর্মীর নাম, ইকামা নম্বর, কাজের ধরন ও স্বাক্ষরের ঘর নিজের মতো লিখে পরিবর্তন করতে পারবেন। HRS ঘরে যত ঘণ্টা ডিউটি করবেন তত লিখুন, অথবা A (Absent), R (Rain), Off Day লিখুন। OT+ ঘরে ওভারটাইমের ঘণ্টা লিখুন। নিচে Total Duty, Total OT+ এবং Absent Days অটোমেটিক হিসাব হবে। Project City / Location ঘর থেকে উপরের Riyadh লেখাটিও পরিবর্তন করতে পারবেন। Friday স্বয়ংক্রিয়ভাবে চিহ্নিত হবে। Sign In করলে তথ্য Firebase Cloud-এও সেভ হবে। তারপর অন্য ফোনে একই অ্যাকাউন্টে লগইন করেও তথ্য পাওয়া যাবে। Backup রাখাও ভালো।</p>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCO7v0mRpziskwE2qJXZ7yy3WnuTK3wR5A",
+  authDomain: "daily-attendance-70afc.firebaseapp.com",
+  projectId: "daily-attendance-70afc",
+  storageBucket: "daily-attendance-70afc.firebasestorage.app",
+  messagingSenderId: "836090478815",
+  appId: "1:836090478815:web:9dca4af0957f853c3fa96a",
+  measurementId: "G-YJEZ06XE3V"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $=id=>document.getElementById(id),KEY='ks_monthly_timecard_v2';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+let currentUser=null, syncTimer=null, syncing=false, syncAgain=false;
+const now=new Date(),monthVal=()=> $('month').value;
+$('month').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+const profileIds=['project','employee','iqama','workType','prepared','approval'];
+function profile(){return Object.fromEntries(profileIds.map(id=>[id,$(id).value]))}
+function monthLabel(m){if(!m)return '';let [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'})}
+function daysIn(m){let [y,mo]=m.split('-').map(Number);return new Date(y,mo,0).getDate()}
+function weekday(m,d){let [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,d).toLocaleDateString('en-US',{weekday:'long'})}
+function row(day,data={}){let fri=!!day&&weekday(monthVal(),day)==='Friday';return `<tr><td class="date ${fri?'friday':''}">${day}${fri?'<span class="dayname">Friday</span>':''}</td><td><input class="hours" type="text" aria-label="Duty hours or status for ${day}" data-day="${day}" data-field="hours" placeholder="Any hours / A / R / Off Day" value="${esc(data.hours??'')}"></td><td><input class="overtime" type="text" aria-label="Overtime for ${day}" data-day="${day}" data-field="overtime" placeholder="OT+" value="${esc(data.overtime??'')}"></td><td><input class="sig" type="text" aria-label="Signature for ${day}" data-day="${day}" data-field="signature" value="${esc(data.signature??'')}"></td></tr>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function colorHours(inp){const value=inp.value.trim(),isNumber=value!==''&&/^\d+(?:\.\d+)?$/.test(value);inp.classList.toggle('status',value!==''&&!isNumber)}
+function refreshColors(){document.querySelectorAll('input.hours').forEach(colorHours)}
+function render(){let m=monthVal();if(!m)return;let n=daysIn(m),saved=store[m]||{days:{}};$('monthText').value=monthLabel(m);
+$('left').innerHTML=Array.from({length:16},(_,i)=>row(i+1<=n?i+1:'',saved.days?.[i+1]||{})).join('');
+$('right').innerHTML=Array.from({length:16},(_,i)=>row(i+17<=n?i+17:'',saved.days?.[i+17]||{})).join('');
+document.querySelectorAll('input[data-day]').forEach(inp=>{if(!inp.dataset.day)inp.disabled=true});refreshColors();
+if(saved.profile){for(let id of profileIds)if(saved.profile[id]!==undefined)$(id).value=saved.profile[id];}
+updateBrand();updateSummary()}
+function updateBrand(){$('brandProject').textContent=$('project').value||'Project Name';$('brandCity').textContent='';$('brandCity').style.display='none'}
+function updateSummary(){let duty=0,ot=0,absent=0;document.querySelectorAll('input[data-day]').forEach(el=>{if(el.dataset.field!=='hours'&&el.dataset.field!=='overtime')return;const v=el.value.trim();if(el.dataset.field==='hours'){if(/^\d+(?:\.\d+)?$/.test(v))duty+=Number(v);else if(/^(a|absent|absence|apsend)$/i.test(v))absent++;}else if(/^\d+(?:\.\d+)?$/.test(v))ot+=Number(v)});$('totalDuty').textContent=`${Number(duty.toFixed(2))} Hrs`;$('totalOT').textContent=`${Number(ot.toFixed(2))} Hrs`;$('absentDays').textContent=`${absent} Days`}
+function save(showMessage=false){let m=monthVal();if(!m)return;let days={};document.querySelectorAll('input[data-day]').forEach(el=>{let d=el.dataset.day;if(!d)return;days[d]??={};days[d][el.dataset.field]=el.value});store[m]={profile:profile(),days};try{localStorage.setItem(KEY,JSON.stringify(store));if(showMessage)alert('এই মাসের Time Card সংরক্ষণ হয়েছে।');scheduleCloudSync()}catch(e){if(showMessage)alert('ফোনের ব্রাউজারে জায়গা/সেভ করার সমস্যা হয়েছে। Backup নিন।')}}
+function cloudMessage(t,bad=false){$('cloudMessage').textContent=t;$('cloudMessage').style.color=bad?'#b42318':'#087845'}
+async function syncCloud(){if(!currentUser)return;if(syncing){syncAgain=true;return}syncing=true;try{await setDoc(doc(db,'users',currentUser.uid,'timecards','allMonths'),{store,updatedAt:new Date().toISOString()});cloudMessage('☁️ Cloud sync complete.')}catch(e){cloudMessage('Cloud sync failed: '+(e.code||e.message),true)}finally{syncing=false;if(syncAgain){syncAgain=false;syncCloud()}}}
+function scheduleCloudSync(){if(!currentUser)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncCloud,900)}
+$('save').addEventListener('click',()=>save(true));$('month').addEventListener('change',render);
+document.addEventListener('input',e=>{if(e.target.matches('input[data-day]')){if(e.target.classList.contains('hours'))colorHours(e.target);updateSummary();save(false)}else if(profileIds.includes(e.target.id)){if(e.target.id==='project')updateBrand();save(false)}});
+document.addEventListener('change',e=>{if(e.target.matches('input[data-day]')){updateSummary();save(false)}else if(profileIds.includes(e.target.id)){if(e.target.id==='project')updateBrand();save(false)}});
+window.addEventListener('pagehide',()=>save(false));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save(false)});
+profileIds.forEach(id=>$(id).addEventListener('input',updateBrand));
+$('print').addEventListener('click',()=>window.print());
+$('backup').addEventListener('click',()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(store,null,2)],{type:'application/json'}));a.href=u;a.download='Kazi-Shanto-Time-Card-Backup.json';a.click();URL.revokeObjectURL(u)});
+$('restoreBtn').addEventListener('click',()=>$('restore').click());
+$('restore').addEventListener('change',async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x||typeof x!=='object'||Array.isArray(x))throw Error();store={...store,...x};localStorage.setItem(KEY,JSON.stringify(store));render();scheduleCloudSync();alert('Backup restored.')}catch(err){alert('Backup file is invalid.')}e.target.value=''});
+$('createAccount').addEventListener('click',async()=>{try{await createUserWithEmailAndPassword(auth,$('cloudEmail').value.trim(),$('cloudPassword').value);cloudMessage('অ্যাকাউন্ট তৈরি হয়েছে।')}catch(e){cloudMessage('অ্যাকাউন্ট তৈরি হয়নি: '+(e.code||e.message),true)}});
+$('signIn').addEventListener('click',async()=>{try{await signInWithEmailAndPassword(auth,$('cloudEmail').value.trim(),$('cloudPassword').value);cloudMessage('লগইন হচ্ছে…')}catch(e){cloudMessage('লগইন হয়নি: '+(e.code||e.message),true)}});
+$('forgotPassword').addEventListener('click',async()=>{const email=$('cloudEmail').value.trim();if(!email){cloudMessage('আগে Email ঘরে আপনার ইমেইল লিখুন।',true);$('cloudEmail').focus();return;}try{await sendPasswordResetEmail(auth,email);cloudMessage('পাসওয়ার্ড রিসেট করার লিংক আপনার ইমেইলে পাঠানো হয়েছে। Inbox/Spam দেখুন।')}catch(e){cloudMessage('রিসেট ইমেইল পাঠানো যায়নি: '+(e.code||e.message),true)}});
+$('signOut').addEventListener('click',async()=>{try{await signOut(auth);cloudMessage('লগআউট সম্পন্ন হয়েছে।')}catch(e){cloudMessage(e.message,true)}});
+onAuthStateChanged(auth,async user=>{currentUser=user;$('signOut').hidden=!user;$('createAccount').hidden=!!user;$('signIn').hidden=!!user;$('forgotPassword').hidden=!!user;$('cloudUser').textContent=user?'লগইন করা আছে: '+user.email:'লগইন করা নেই';
+if(!user){cloudMessage('ফোনে সেভ হবে। অনলাইনে রাখতে Sign In করুন।');return}
+try{const ref=doc(db,'users',user.uid,'timecards','allMonths'),snap=await getDoc(ref);if(snap.exists()){const remote=snap.data().store||{};store={...remote,...store};localStorage.setItem(KEY,JSON.stringify(store));render()}await syncCloud()}catch(e){cloudMessage('Cloud load failed: '+(e.code||e.message),true)}});
+render();
+</script></body></html>
